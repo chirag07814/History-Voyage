@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #0b1013;
+  --panel: rgba(14, 19, 23, 0.84);
+  --line: rgba(255, 255, 255, 0.08);
+  --hover: rgba(255, 255, 255, 0.065);
+  --text: #ffffff;
+  --soft: rgba(255, 255, 255, 0.74);
+  --muted: rgba(255, 255, 255, 0.60);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --morph: 0.5s;
+
+  --gold: #e8bd5b;
+  --gold2: #ffe39a;
+  --red: #b74a48;
+  --green: #5fa477;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--ink);
+  color: var(--text);
+  font-family: "Geist", "Inter", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+img {
+  display: block;
+}
+
+:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+h1, h2, h3, h4, h5, h6, .font-serif, .font-cinzel {
+  font-family: "Geist", "Inter", system-ui, sans-serif;
+  letter-spacing: -0.015em;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0e0e16;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2838;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d6a83d;
+}
+
+/* Gold foil & gradient text */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #d6a83d 0%, #ffe39a 50%, #c99831 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-glow {
+  box-shadow: 0 0 35px rgba(232, 189, 91, 0.18);
+}
+
+.gold-border-glow:hover {
+  border-color: rgba(232, 189, 91, 0.5);
+  box-shadow: 0 10px 30px -10px rgba(232, 189, 91, 0.25);
+}
+
+/* Map route animation */
+@keyframes dash {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+.animate-route {
+  stroke-dasharray: 6 4;
+  animation: dash 3.5s linear infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.28);
+  }
+}
+
+.pin-pulse {
+  animation: pulseGlow 2s ease-in-out infinite;
+}

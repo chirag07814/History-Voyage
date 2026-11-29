@@ -1,0 +1,6 @@
+{
+  "name": "Halden — Expeditions to the edge",
+  "description": "Halden — Expeditions to the edge. Imperial archives and historical expeditions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

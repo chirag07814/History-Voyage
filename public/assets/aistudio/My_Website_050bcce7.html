@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royal Archives — Kings & Queens</title>
+<style>
+:root{
+  --bg:#0b0b10;--panel:#14141d;--panel2:#1b1b27;--gold:#e8bd5b;--gold2:#ffe39a;
+  --text:#f5f1e7;--muted:#aaa6a0;--line:#2b2a36;--red:#b74a48;--green:#5fa477;
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 80% -10%,#38270e 0,#0b0b10 34%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:inherit;text-decoration:none}.container{width:min(1180px,92%);margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(11,11,16,.84);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{height:70px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-family:Georgia,serif;font-weight:800;font-size:22px;letter-spacing:.4px}.brand span{color:var(--gold)}
+nav{display:flex;gap:22px;color:#c8c3ba;font-size:14px}nav a:hover{color:var(--gold)}
+.hero{padding:76px 0 48px;display:grid;grid-template-columns:1.15fr .85fr;gap:38px;align-items:center}
+.kicker{color:var(--gold);text-transform:uppercase;letter-spacing:3px;font-size:12px;font-weight:800}
+h1{font:800 clamp(50px,7vw,88px)/.92 Georgia,serif;margin:15px 0 22px}
+.hero p{font-size:18px;line-height:1.65;color:#c0bcb6;max-width:650px}
+.cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+button,.btn{border:1px solid #3a3742;background:var(--panel2);color:var(--text);padding:12px 17px;border-radius:12px;cursor:pointer;font-weight:700}
+button:hover,.btn:hover{border-color:var(--gold);transform:translateY(-1px)}
+.primary{background:linear-gradient(135deg,#d6a83d,#f3d479);color:#1a1409;border:0}
+.crown{height:360px;border:1px solid #493b1d;border-radius:28px;background:linear-gradient(145deg,#211b11,#15141a);display:grid;place-items:center;box-shadow:0 25px 80px #0008}
+.crown .symbol{font-size:155px;filter:drop-shadow(0 15px 20px #000)}
+.section{padding:58px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:24px}
+h2{font:800 36px Georgia,serif;margin:0}.sub{color:var(--muted);margin-top:7px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 26px}
+input,select{background:#111119;border:1px solid var(--line);color:var(--text);padding:12px 14px;border-radius:11px;outline:none}
+input:focus,select:focus{border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:linear-gradient(180deg,#171720,#121219);border:1px solid var(--line);border-radius:18px;padding:20px;cursor:pointer;transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:#5a4923;box-shadow:0 15px 45px #0005}
+.portrait{height:170px;border-radius:13px;display:grid;place-items:center;position:relative;overflow:hidden;font-size:74px;background:linear-gradient(145deg,#29231a,#17161d);border:1px solid #3a3020;margin-bottom:16px}.portrait img{width:100%;height:100%;object-fit:cover;display:block;position:relative;z-index:1;filter:saturate(.9) contrast(1.02)}.portrait .fallback{position:absolute;z-index:0;display:none}
+.card h3{font:700 24px Georgia,serif;margin:0 0 5px}.meta{color:var(--gold);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px}.card p{color:#aaa6a0;line-height:1.5;font-size:14px}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}.tag{font-size:11px;padding:6px 8px;border-radius:99px;background:#22212b;color:#c6c1b9}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:25px}.stat{padding:20px;border:1px solid var(--line);border-radius:16px;background:#111119}.stat b{font:700 30px Georgia,serif;color:var(--gold)}.stat span{display:block;color:#918d87;font-size:12px;margin-top:5px}
+.timeline{position:relative;padding:18px 0 10px}.timeline:before{content:"";position:absolute;left:17px;top:0;bottom:0;width:2px;background:#3a3428}.event{position:relative;padding:0 0 28px 50px}.dot{position:absolute;left:10px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px #2b2417}.event b{color:var(--gold)}.event h3{margin:4px 0 5px;font:700 21px Georgia,serif}.event p{margin:0;color:#a7a39d;line-height:1.5}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{border:1px solid var(--line);border-radius:18px;background:#121219;padding:22px}.panel h3{font:700 24px Georgia,serif;margin:0 0 16px}
+.tree{display:flex;align-items:center;justify-content:center;gap:28px;flex-wrap:wrap;padding:20px 0}.person{padding:14px 18px;border:1px solid #403821;border-radius:13px;background:#1a1813;text-align:center}.person strong{display:block;font-family:Georgia,serif}.person small{color:#9f9a91}.connector{color:var(--gold);font-size:22px}
+.quiz{background:linear-gradient(145deg,#1b1710,#15141a);border:1px solid #4a3b20;border-radius:22px;padding:28px}.question{font:700 25px Georgia,serif;margin-bottom:18px}.answers{display:grid;gap:10px}.answers button{text-align:left}.answers button.correct{border-color:var(--green);background:#17251c}.answers button.wrong{border-color:var(--red);background:#291717}.quiz-footer{display:flex;justify-content:space-between;align-items:center;margin-top:18px;color:#aaa}
+footer{border-top:1px solid var(--line);padding:32px 0;color:#77736e;font-size:13px}
+.modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;z-index:50;padding:20px}.modal.show{display:flex}.modal-box{width:min(760px,100%);max-height:90vh;overflow:auto;background:#14141d;border:1px solid #4b3d22;border-radius:22px;padding:28px;position:relative}.close{position:absolute;right:16px;top:16px;border-radius:50%;width:38px;height:38px;padding:0}.detail-head{display:flex;gap:20px;align-items:center}.detail-icon{width:100px;height:100px;border-radius:18px;background:#211c14;display:grid;place-items:center;font-size:52px}.detail h2{font-size:38px}.detail-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}.mini{background:#1c1b25;padding:13px;border-radius:12px}.mini b{display:block;color:var(--gold);font-size:12px}.mini span{font-size:15px}.detail ul{color:#bbb;line-height:1.7}.empty{text-align:center;color:#777;padding:30px}
+
+.empire-map{overflow:hidden}
+.map-controls{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px}
+.map-ruler{padding:10px 13px;border-radius:10px}
+.map-ruler.active{background:linear-gradient(135deg,#d6a83d,#f3d479);color:#1a1409;border-color:transparent}
+.map-stage{height:390px;position:relative;overflow:hidden;border:1px solid #38343b;border-radius:18px;background:
+radial-gradient(circle at 30% 45%,rgba(232,189,91,.10),transparent 16%),
+radial-gradient(circle at 65% 40%,rgba(232,189,91,.08),transparent 18%),
+linear-gradient(145deg,#11151a,#0c1015)}
+.map-grid{position:absolute;inset:0;opacity:.24;background-image:linear-gradient(#7c7465 1px,transparent 1px),linear-gradient(90deg,#7c7465 1px,transparent 1px);background-size:40px 40px}
+.continent{position:absolute;color:#d8d0bd88;font:700 13px Georgia,serif;letter-spacing:2px;padding:42px 55px;border:1px solid #b4a77c20;background:#b4a77c0b;clip-path:polygon(12% 10%,85% 0,100% 38%,82% 88%,25% 100%,0 65%)}
+.europe{left:9%;top:19%;width:30%;height:25%}.asia{left:36%;top:13%;width:52%;height:36%}.africa{left:24%;top:49%;width:28%;height:42%}.india{left:61%;top:45%;width:16%;height:30%}
+.route{position:absolute;height:3px;background:var(--gold);transform-origin:left center;box-shadow:0 0 12px #e8bd5b}
+.route1{left:22%;top:30%;width:54%;transform:rotate(12deg)}.route2{left:49%;top:47%;width:28%;transform:rotate(33deg)}
+.map-label{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);padding:11px 15px;border:1px solid #5b4a25;background:#15130fe8;border-radius:10px;color:var(--gold2);font-size:13px;text-align:center;white-space:nowrap}
+.map-pin{position:absolute;color:var(--gold);font-size:22px;text-shadow:0 0 15px var(--gold);animation:pulse 1.7s infinite}
+.pin1{left:20%;top:28%}.pin2{left:49%;top:40%}.pin3{left:73%;top:56%}
+.map-info{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.map-info div{background:#1a1921;padding:15px;border-radius:12px}.map-info b{display:block;color:var(--gold);font-family:Georgia,serif;font-size:17px;margin-bottom:4px}.map-info span{color:#aaa6a0;font-size:13px;line-height:1.5}
+@keyframes pulse{50%{transform:scale(1.35);opacity:.65}}
+
+@media(max-width:850px){.hero{grid-template-columns:1fr}.crown{height:250px}.grid{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}nav{display:none}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.detail-grid{grid-template-columns:1fr 1fr}h1{font-size:54px}}
+</style>
+</head>
+<body>
+<header><div class="container nav"><div class="brand">👑 <span>Royal</span> Archives</div><nav><a href="#rulers">Rulers</a><a href="#timeline">Timeline</a><a href="#families">Family Trees</a><a href="#maps">Maps</a><a href="#quiz">Royal Quiz</a></nav></div></header>
+
+<main>
+<section class="hero container">
+  <div>
+    <div class="kicker">History, power & legacy</div>
+    <h1>Kings<br>& Queens</h1>
+    <p>Enter the royal archives. Explore legendary rulers, their reigns, wars, achievements, alliances and family lines — then test how well you know the crowns of history.</p>
+    <div class="cta"><a class="btn primary" href="#rulers">Explore the rulers →</a><button onclick="randomRuler()">🎲 Surprise me</button></div>
+    <div class="stats">
+      <div class="stat"><b>8</b><span>featured rulers</span></div><div class="stat"><b>5,000+</b><span>years of monarchy</span></div><div class="stat"><b>12</b><span>major events</span></div><div class="stat"><b>10</b><span>quiz questions</span></div>
+    </div>
+  </div>
+  <div class="crown"><div class="symbol">♛</div></div>
+</section>
+
+<section class="section container" id="rulers">
+<div class="section-head"><div><h2>The Royal Gallery</h2><div class="sub">Click a ruler to open their dossier.</div></div></div>
+<div class="toolbar"><input id="search" placeholder="Search a ruler, kingdom or achievement…" oninput="renderRulers()"><select id="era" onchange="renderRulers()"><option value="all">All eras</option><option value="ancient">Ancient</option><option value="medieval">Medieval</option><option value="early">Early modern</option><option value="modern">Modern</option></select><select id="type" onchange="renderRulers()"><option value="all">Kings & Queens</option><option value="king">Kings</option><option value="queen">Queens</option></select></div>
+<div class="grid" id="rulerGrid"></div>
+</section>
+
+<section class="section container" id="timeline">
+<div class="section-head"><div><h2>Reigns & Turning Points</h2><div class="sub">A fast journey through pivotal moments.</div></div></div>
+<div class="panel timeline" id="timelineList"></div>
+</section>
+
+
+<section class="section container" id="maps">
+  <div class="section-head">
+    <div><h2>🗺️ Empires & Conquests</h2><div class="sub">Choose a ruler to reveal the lands they controlled or campaigned across.</div></div>
+  </div>
+  <div class="panel empire-map">
+    <div class="map-controls">
+      <button class="map-ruler active" onclick="showEmpire('alexander',this)">⚔️ Alexander</button>
+      <button class="map-ruler" onclick="showEmpire('ashoka',this)">☸️ Ashoka</button>
+      <button class="map-ruler" onclick="showEmpire('akbar',this)">🏰 Akbar</button>
+      <button class="map-ruler" onclick="showEmpire('charlemagne',this)">🛡️ Charlemagne</button>
+      <button class="map-ruler" onclick="showEmpire('william',this)">🏹 William I</button>
+      <button class="map-ruler" onclick="showEmpire('british',this)">🌍 Victoria</button>
+    </div>
+    <div class="map-stage" id="mapStage">
+      <div class="map-grid"></div>
+      <div class="continent europe">EUROPE</div>
+      <div class="continent asia">ASIA</div>
+      <div class="continent africa">AFRICA</div>
+      <div class="continent india">INDIA</div>
+      <div class="route route1"></div><div class="route route2"></div>
+      <div class="map-label" id="empireLabel">Macedon → Persia → Central Asia → India</div>
+      <div class="map-pin pin1">●</div><div class="map-pin pin2">●</div><div class="map-pin pin3">●</div>
+    </div>
+    <div class="map-info" id="mapInfo">
+      <div><b>Alexander the Great</b><span>Campaigns across the Persian Empire and into Central and South Asia.</span></div>
+      <div><b>Major route</b><span>Macedon → Egypt → Persia → Central Asia → northwestern India</span></div>
+    </div>
+  </div>
+</section>
+<section class="section container" id="families">
+<div class="section-head"><div><h2>Royal Family Trees</h2><div class="sub">Trace succession, marriages and dynastic links.</div></div></div>
+<div class="split">
+<div class="panel"><h3>🏰 Tudor Line</h3><div class="tree"><div class="person"><strong>Henry VII</strong><small>1457–1509</small></div><div class="connector">→</div><div class="person"><strong>Henry VIII</strong><small>1491–1547</small></div><div class="connector">→</div><div class="person"><strong>Edward VI</strong><small>1537–1553</small></div><div class="connector">/</div><div class="person"><strong>Mary I</strong><small>1516–1558</small></div><div class="connector">/</div><div class="person"><strong>Elizabeth I</strong><small>1533–1603</small></div></div></div>
+<div class="panel"><h3>👑 Mughal Line</h3><div class="tree"><div class="person"><strong>Babur</strong><small>1483–1530</small></div><div class="connector">→</div><div class="person"><strong>Humayun</strong><small>1508–1556</small></div><div class="connector">→</div><div class="person"><strong>Akbar</strong><small>1542–1605</small></div><div class="connector">→</div><div class="person"><strong>Jahangir</strong><small>1569–1627</small></div></div></div>
+</div>
+</section>
+
+<section class="section container" id="quiz">
+<div class="section-head"><div><h2>Royal Quiz</h2><div class="sub">Ten questions. One crown. Can you get a perfect score?</div></div></div>
+<div class="quiz"><div id="quizContent"></div></div>
+</section>
+</main>
+
+<footer><div class="container">👑 Royal Archives · An educational interactive concept · Portraits/artwork via Wikimedia Commons; dates and summaries are simplified for exploration.</div></footer>
+
+<div class="modal" id="modal"><div class="modal-box"><button class="close" onclick="closeModal()">×</button><div id="detail"></div></div></div>
+
+<script>
+const rulers=[
+{name:"Cleopatra VII",role:"Queen of Egypt",era:"ancient",type:"queen",years:"51–30 BCE",emoji:"🐍",photo:"https://commons.wikimedia.org/wiki/Special:FilePath/Portrait%20of%20Cleopatra%20VII%20-%20Altes%20Museum%20%28Berlin%29.jpg",kingdom:"Ptolemaic Egypt",summary:"The last active ruler of the Ptolemaic Kingdom, remembered for diplomacy, intellect and her alliances with Rome.",ach:["Strengthened Egypt’s political position through diplomacy","Led military campaigns during the Alexandrian War","Associated with the intellectual and cultural life of Alexandria"],wars:["Alexandrian War","Roman civil-war politics"],family:"Ptolemy XII → Cleopatra VII"},
+{name:"Alexander the Great",role:"King of Macedon",era:"ancient",type:"king",years:"336–323 BCE",emoji:"⚔️",photo:"https://commons.wikimedia.org/wiki/Special:FilePath/Bust%20of%20Alexander%20the%20Great.jpg",kingdom:"Macedon",summary:"A brilliant military commander whose conquests created a vast Hellenistic world stretching from Greece to parts of India.",ach:["Defeated the Persian Empire","Founded or renamed many cities","Spread Greek language and culture across his empire"],wars:["Persian campaigns","Battle of Gaugamela","Indian campaign"],family:"Philip II → Alexander"},
+{name:"Ashoka",role:"Emperor of the Maurya Empire",era:"ancient",type:"king",years:"c. 268–232 BCE",emoji:"☸️",photo:"https://commons.wikimedia.org/wiki/Special:FilePath/Statue%20of%20Ashoka.jpg",kingdom:"Maurya Empire",summary:"After the Kalinga War, Ashoka embraced Buddhist principles and promoted governance, welfare and moral conduct.",ach:["Expanded the Mauryan Empire","Promoted dhamma through inscriptions","Supported roads, wells and public welfare"],wars:["Kalinga War"],family:"Bindusara → Ashoka"},
+{name:"Charlemagne",role:"King & Emperor",era:"medieval",type:"king",years:"768–814",emoji:"🛡️",photo:"https://commons.wikimedia.org/wiki/Special:FilePath/Charlemagne%20grisaille%201450-1460.jpg",kingdom:"Frankish Empire",summary:"Ruler who consolidated much of western and central Europe and became the first emperor crowned in western Europe in centuries.",ach:["Expanded the Frankish realm","Encouraged education and manuscript production","Crowned emperor in 800"],wars:["Saxon Wars","Lombard campaigns"],family:"Pepin the Short → Charlemagne"},
+{name:"William the Conqueror",role:"King of England",era:"medieval",type:"king",years:"1066–1087",emoji:"🏹",photo:"https://commons.wikimedia.org/wiki/Special:FilePath/Bayeux%20Tapestry%20William.jpg",kingdom:"Norman England",summary:"Norman duke who conquered England after the Battle of Hastings and transformed its political elite.",ach:["Won the Battle of Hastings","Commissioned the Domesday survey","Established Norman rule in England"],wars:["Norman Conquest","Harrying of the North"],family:"Robert I → William I"},
+{name:"Elizabeth I",role:"Queen of England & Ireland",era:"early",type:"queen",years:"1558–1603",emoji:"👑",photo:"https://commons.wikimedia.org/wiki/Special:FilePath/Elizabeth%20I%20portrait.jpg",kingdom:"England",summary:"A long-reigning Tudor monarch whose era saw religious settlement, overseas expansion and a flourishing of English culture.",ach:["Religious settlement of 1559","Defeat of the Spanish Armada in 1588","Patronage of arts and literature"],wars:["Anglo-Spanish War","Spanish Armada"],family:"Henry VIII → Elizabeth I"},
+{name:"Akbar",role:"Mughal Emperor",era:"early",type:"king",years:"1556–1605",emoji:"🏰",photo:"https://commons.wikimedia.org/wiki/Special:FilePath/Contemporary%20portrait%20of%20Akbar%20in%201605.jpg",kingdom:"Mughal Empire",summary:"One of the Mughal Empire’s most influential emperors, known for expansion, administration and experiments in religious dialogue.",ach:["Greatly expanded the Mughal Empire","Strengthened centralized administration","Promoted cultural and religious dialogue"],wars:["Second Battle of Panipat","Rajput campaigns"],family:"Humayun → Akbar → Jahangir"},
+{name:"Victoria",role:"Queen of the United Kingdom",era:"modern",type:"queen",years:"1837–1901",emoji:"🌹",photo:"https://commons.wikimedia.org/wiki/Special:FilePath/Portrait%20of%20Queen%20Victoria.jpg",kingdom:"United Kingdom",summary:"Her 63-year reign became synonymous with a period of industrial growth, imperial expansion and major social change.",ach:["Longest British reign at the time","Oversaw rapid industrial development","Became Empress of India in 1876"],wars:["Crimean War","Second Anglo-Afghan War"],family:"Edward, Duke of Kent → Victoria"}
+];
+
+const timeline=[
+["336 BCE","Alexander becomes king","Alexander III succeeds Philip II of Macedon and begins one of history’s most famous campaigns."],
+["268 BCE","Ashoka’s reign begins","Ashoka rules the Mauryan Empire; the Kalinga War later becomes a major turning point in his life."],
+["800","Imperial coronation","Charlemagne is crowned emperor in Rome on Christmas Day."],
+["1066","Norman Conquest","William defeats Harold Godwinson at Hastings and claims the English crown."],
+["1558","Elizabeth I takes the throne","Elizabeth begins a 44-year reign marked by political consolidation and cultural growth."],
+["1588","Spanish Armada","England defeats the Spanish Armada in a major episode of the Anglo-Spanish conflict."],
+["1605","Akbar dies","Akbar’s son Jahangir succeeds him as Mughal emperor."],
+["1837","Victoria becomes queen","Victoria begins a reign lasting more than six decades."]
+];
+
+
+const empireData={
+alexander:{label:"Macedon → Persia → Central Asia → India",name:"Alexander the Great",desc:"Campaigns across the Persian Empire and into Central and South Asia.",route:"Macedon → Egypt → Persia → Central Asia → northwestern India"},
+ashoka:{label:"Maurya heartland → Kalinga → Indian subcontinent",name:"Ashoka",desc:"The Mauryan Empire reached across much of the Indian subcontinent; Kalinga became a major turning point.",route:"Pataliputra → Kalinga → western and southern reaches of the Mauryan realm"},
+akbar:{label:"Delhi → Rajputana → Gujarat → Bengal → Deccan",name:"Akbar",desc:"Akbar greatly expanded Mughal control and built a more centralized imperial administration.",route:"North India → Gujarat → Bengal → Rajput states → Deccan frontier"},
+charlemagne:{label:"Frankish realm across western & central Europe",name:"Charlemagne",desc:"Charlemagne expanded Frankish power through campaigns in Saxony, Italy and beyond.",route:"Frankia → Saxony → Lombardy → central Europe"},
+william:{label:"Normandy → Hastings → England",name:"William the Conqueror",desc:"William crossed the Channel, defeated Harold at Hastings and established Norman rule.",route:"Normandy → English Channel → Hastings → London"},
+british:{label:"British Empire — global network",name:"Victoria",desc:"Victoria's reign coincided with a vast British imperial network spanning multiple continents.",route:"Britain → India → Africa → Canada → Australia and beyond"}
+};
+function showEmpire(key,btn){
+ const d=empireData[key];
+ document.querySelectorAll(".map-ruler").forEach(x=>x.classList.remove("active"));
+ btn.classList.add("active");
+ document.getElementById("empireLabel").textContent=d.label;
+ document.getElementById("mapInfo").innerHTML=`<div><b>${d.name}</b><span>${d.desc}</span></div><div><b>Major route / sphere</b><span>${d.route}</span></div>`;
+ document.querySelectorAll(".map-pin").forEach((p,i)=>{p.style.animationDelay=(i*.15)+"s"});
+}
+
+function renderRulers(){
+ const q=document.getElementById("search").value.toLowerCase(), era=document.getElementById("era").value, type=document.getElementById("type").value;
+ const list=rulers.filter(r=>(era==="all"||r.era===era)&&(type==="all"||r.type===type)&&((r.name+" "+r.kingdom+" "+r.summary+" "+r.ach.join(" ")).toLowerCase().includes(q)));
+ document.getElementById("rulerGrid").innerHTML=list.length?list.map((r,i)=>`<article class="card" onclick="openRuler('${r.name.replaceAll("'","\\'")}')"><div class="portrait"><img src="${r.photo}" alt="${r.name}" loading="lazy" onerror="this.style.display='none';this.parentElement.querySelector('.fallback').style.display='block';"><span class="fallback">${r.emoji}</span></div><div class="meta">${r.role} · ${r.years}</div><h3>${r.name}</h3><p>${r.summary}</p><div class="tags"><span class="tag">${r.kingdom}</span><span class="tag">${r.ach.length} achievements</span></div></article>`).join(""):`<div class="empty">No rulers match your search.</div>`;
+}
+function openRuler(name){
+ const r=rulers.find(x=>x.name===name); if(!r)return;
+ document.getElementById("detail").innerHTML=`<div class="detail"><div class="detail-head"><div class="detail-icon">${r.emoji}</div><div><div class="meta">${r.role}</div><h2>${r.name}</h2><div class="sub">${r.kingdom} · ${r.years}</div></div></div><div class="detail-grid"><div class="mini"><b>REIGN</b><span>${r.years}</span></div><div class="mini"><b>REALM</b><span>${r.kingdom}</span></div><div class="mini"><b>DYNASTY</b><span>${r.family}</span></div></div><p>${r.summary}</p><h3>🏆 Achievements</h3><ul>${r.ach.map(x=>`<li>${x}</li>`).join("")}</ul><h3>⚔️ Wars & conflicts</h3><ul>${r.wars.map(x=>`<li>${x}</li>`).join("")}</ul><h3>🌳 Family link</h3><p>${r.family}</p></div>`;
+ document.getElementById("modal").classList.add("show");
+}
+function closeModal(){document.getElementById("modal").classList.remove("show")}
+function randomRuler(){openRuler(rulers[Math.floor(Math.random()*rulers.length)].name)}
+document.getElementById("timelineList").innerHTML=timeline.map(e=>`<div class="event"><div class="dot"></div><b>${e[0]}</b><h3>${e[1]}</h3><p>${e[2]}</p></div>`).join("");
+
+const questions=[
+["Who defeated the Persian Empire in a famous series of campaigns?","Alexander the Great",["Alexander the Great","William the Conqueror","Charlemagne","Victoria"]],
+["Which ruler is associated with the Kalinga War?","Ashoka",["Ashoka","Akbar","Cleopatra VII","Elizabeth I"]],
+["Who won the Battle of Hastings in 1066?","William the Conqueror",["Charlemagne","William the Conqueror","Alexander the Great","Ashoka"]],
+["Which Tudor monarch ruled from 1558 to 1603?","Elizabeth I",["Mary I","Elizabeth I","Victoria","Cleopatra VII"]],
+["Who was crowned emperor in Rome in 800?","Charlemagne",["Akbar","Charlemagne","William the Conqueror","Alexander the Great"]],
+["Which ruler became Empress of India in 1876?","Victoria",["Victoria","Elizabeth I","Cleopatra VII","Akbar"]],
+["Who was the last active ruler of Ptolemaic Egypt?","Cleopatra VII",["Cleopatra VII","Victoria","Elizabeth I","Ashoka"]],
+["Which Mughal emperor is famous for expanding the empire and promoting religious dialogue?","Akbar",["Jahangir","Akbar","Babur","Ashoka"]],
+["Which conflict is associated with Elizabeth I’s reign in 1588?","Spanish Armada",["Kalinga War","Spanish Armada","Norman Conquest","Saxon Wars"]],
+["Who founded an empire stretching from Macedon toward India?","Alexander the Great",["Alexander the Great","Victoria","Charlemagne","William the Conqueror"]]
+];
+let qi=0,score=0,answered=false;
+function renderQuiz(){
+ const q=questions[qi];
+ document.getElementById("quizContent").innerHTML=`<div class="meta">QUESTION ${qi+1} OF ${questions.length}</div><div class="question">${q[0]}</div><div class="answers">${q[2].map(a=>`<button onclick="answer(this,'${a.replaceAll("'","\\'")}')">${a}</button>`).join("")}</div><div class="quiz-footer"><span>Score: <b>${score}</b></span><span>${qi===questions.length-1?"Final question":"Choose your answer"}</span></div>`;
+}
+function answer(btn,a){
+ if(answered)return; answered=true;
+ const correct=questions[qi][1]; if(a===correct){score++;btn.classList.add("correct")}else{btn.classList.add("wrong");[...btn.parentElement.children].find(x=>x.textContent===correct)?.classList.add("correct")}
+ setTimeout(()=>{qi++;answered=false;if(qi>=questions.length){document.getElementById("quizContent").innerHTML=`<div class="meta">ROYAL VERDICT</div><div class="question">You scored ${score}/${questions.length} ${score>=8?"👑":"⚔️"}</div><p class="sub">${score===10?"A perfect royal record. The archives salute you!":score>=8?"Impressive — you know your dynasties.":"Keep exploring the archives and try again."}</p><button class="primary" onclick="qi=0;score=0;renderQuiz()">Play again</button>`}else renderQuiz()},650);
+}
+renderRulers();renderQuiz();
+document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
+</script>
+</body>
+</html>
